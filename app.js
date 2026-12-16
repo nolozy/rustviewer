@@ -66,6 +66,7 @@
       "dl.cta": "ZIP をダウンロード",
       "common.copy": "コピー",
       "common.copied": "コピー完了 ✓",
+      "common.selected": "選択しました（Ctrl+C）",
       "sc.title": "キーボードショートカット",
       "sc.nav": "前 / 次の画像（PageUp / PageDown も可）",
       "sc.ends": "フォルダの最初 / 最後の画像",
@@ -141,6 +142,7 @@
       "dl.cta": "Download ZIP",
       "common.copy": "Copy",
       "common.copied": "Copied ✓",
+      "common.selected": "Selected (Ctrl+C)",
       "sc.title": "Keyboard Shortcuts",
       "sc.nav": "Previous / next image (PageUp / PageDown too)",
       "sc.ends": "First / last image in the folder",
@@ -612,16 +614,46 @@
     });
   });
 
+  // Clipboard with fallbacks: async API -> execCommand -> select the text for Ctrl+C.
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {}
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
   const copyShaBtn = document.getElementById("copy-sha");
   if (copyShaBtn) {
     copyShaBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(CFG.zipSha256 || "");
-        copyShaBtn.textContent = I18N[currentLang]["common.copied"];
-        setTimeout(() => {
-          copyShaBtn.textContent = I18N[currentLang]["common.copy"];
-        }, 1500);
-      } catch {}
+      const ok = await copyText(CFG.zipSha256 || "");
+      if (!ok) {
+        const el = document.querySelector(".js-sha");
+        if (el) {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+      }
+      copyShaBtn.textContent = I18N[currentLang][ok ? "common.copied" : "common.selected"];
+      setTimeout(() => {
+        copyShaBtn.textContent = I18N[currentLang]["common.copy"];
+      }, 1800);
     });
   }
 
