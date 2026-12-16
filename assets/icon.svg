@@ -1,0 +1,36 @@
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="rv-bg" cx="34%" cy="22%" r="82%">
+      <stop offset="0%" stop-color="#112E28"/>
+      <stop offset="56%" stop-color="#071312"/>
+      <stop offset="100%" stop-color="#040809"/>
+    </radialGradient>
+    <linearGradient id="rv-ring" x1="10%" y1="8%" x2="90%" y2="92%">
+      <stop offset="0%" stop-color="#D4FF5E"/>
+      <stop offset="48%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <radialGradient id="rv-lens" cx="40%" cy="34%" r="70%">
+      <stop offset="0%" stop-color="#14302A"/>
+      <stop offset="100%" stop-color="#050B0B"/>
+    </radialGradient>
+    <linearGradient id="rv-core" x1="15%" y1="12%" x2="88%" y2="88%">
+      <stop offset="0%" stop-color="#F0FFD6"/>
+      <stop offset="48%" stop-color="#86FF8C"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <filter id="rv-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="4" y="4" width="248" height="248" rx="58" fill="url(#rv-bg)" stroke="rgba(52,211,153,0.28)" stroke-width="2"/>
+  <circle cx="128" cy="128" r="114" fill="none" stroke="rgba(52,211,153,0.14)" stroke-width="2"/>
+  <circle cx="128" cy="128" r="84" fill="url(#rv-lens)"/>
+  <circle cx="128" cy="128" r="100" fill="none" stroke="url(#rv-ring)" stroke-width="16" filter="url(#rv-glow)"/>
+  <g stroke="rgba(110,231,183,0.62)" stroke-width="5" stroke-linecap="round">
+    <line x1="128.00" y1="98.00" x2="208.35" y2="144.39"/><line x1="153.98" y1="113.00" x2="153.98" y2="205.78"/><line x1="153.98" y1="143.00" x2="73.63" y2="189.39"/><line x1="128.00" y1="158.00" x2="47.65" y2="111.61"/><line x1="102.02" y1="143.00" x2="102.02" y2="50.22"/><line x1="102.02" y1="113.00" x2="182.37" y2="66.61"/>
+  </g>
+  <polygon points="128.00,98.00 153.98,113.00 153.98,143.00 128.00,158.00 102.02,143.00 102.02,113.00" fill="url(#rv-core)" stroke="#F0FFD6" stroke-width="2" stroke-linejoin="round" filter="url(#rv-glow)"/>
+  <circle cx="118" cy="117" r="6" fill="rgba(255,255,255,0.75)"/>
+</svg>
