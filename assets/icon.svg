@@ -1,36 +1,109 @@
 <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="rv-bg" cx="34%" cy="22%" r="82%">
-      <stop offset="0%" stop-color="#112E28"/>
-      <stop offset="56%" stop-color="#071312"/>
-      <stop offset="100%" stop-color="#040809"/>
-    </radialGradient>
-    <linearGradient id="rv-ring" x1="10%" y1="8%" x2="90%" y2="92%">
-      <stop offset="0%" stop-color="#D4FF5E"/>
-      <stop offset="48%" stop-color="#34D399"/>
-      <stop offset="100%" stop-color="#06B6D4"/>
+    <!-- Outer machined anodized gunmetal body -->
+    <linearGradient id="rv-body" x1="12%" y1="6%" x2="88%" y2="94%">
+      <stop offset="0%" stop-color="#5E6672"/>
+      <stop offset="28%" stop-color="#434B56"/>
+      <stop offset="68%" stop-color="#282D35"/>
+      <stop offset="100%" stop-color="#1B1F26"/>
     </linearGradient>
-    <radialGradient id="rv-lens" cx="40%" cy="34%" r="70%">
-      <stop offset="0%" stop-color="#14302A"/>
-      <stop offset="100%" stop-color="#050B0B"/>
-    </radialGradient>
-    <linearGradient id="rv-core" x1="15%" y1="12%" x2="88%" y2="88%">
-      <stop offset="0%" stop-color="#F0FFD6"/>
-      <stop offset="48%" stop-color="#86FF8C"/>
-      <stop offset="100%" stop-color="#22D3EE"/>
+    <!-- Subtle outer rim specular edge -->
+    <linearGradient id="rv-rim" x1="8%" y1="4%" x2="92%" y2="96%">
+      <stop offset="0%" stop-color="#B0B9C6" stop-opacity="0.82"/>
+      <stop offset="35%" stop-color="#6A7382" stop-opacity="0.48"/>
+      <stop offset="75%" stop-color="#2D333D" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#48505E" stop-opacity="0.45"/>
     </linearGradient>
-    <filter id="rv-glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="5.5" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <!-- Outer chamfer highlight inner line -->
+    <linearGradient id="rv-inner-rim" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="40%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.28"/>
+    </linearGradient>
+    <!-- Recessed slide-mount chamfered bezel (dark top/left, lit bottom/right) -->
+    <linearGradient id="rv-bevel" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#151920"/>
+      <stop offset="42%" stop-color="#262C35"/>
+      <stop offset="72%" stop-color="#515966"/>
+      <stop offset="100%" stop-color="#7A8392"/>
+    </linearGradient>
+    <!-- Inner bevel step shadow -->
+    <linearGradient id="rv-bevel-edge" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0B0E13" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#222730" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#9BA5B5" stop-opacity="0.55"/>
+    </linearGradient>
+    <!-- Backlit alpine blue sky gradient -->
+    <linearGradient id="rv-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E5AE0"/>
+      <stop offset="22%" stop-color="#2E70EC"/>
+      <stop offset="52%" stop-color="#589DF2"/>
+      <stop offset="78%" stop-color="#A6D0FA"/>
+      <stop offset="94%" stop-color="#DDEEFF"/>
+      <stop offset="100%" stop-color="#EEF7FF"/>
+    </linearGradient>
+    <!-- Soft inner vignette / top overhang shadow inside recessed window -->
+    <linearGradient id="rv-win-shadow-v" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0A1838" stop-opacity="0.46"/>
+      <stop offset="10%" stop-color="#0A1838" stop-opacity="0.08"/>
+      <stop offset="22%" stop-color="#0A1838" stop-opacity="0"/>
+      <stop offset="88%" stop-color="#08101C" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#08101C" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="rv-win-shadow-h" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0A1838" stop-opacity="0.20"/>
+      <stop offset="10%" stop-color="#0A1838" stop-opacity="0"/>
+      <stop offset="90%" stop-color="#0A1838" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0A1838" stop-opacity="0.20"/>
+    </linearGradient>
+    <!-- Mountain silhouette fill -->
+    <linearGradient id="rv-mtn" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#223042"/>
+      <stop offset="55%" stop-color="#19212C"/>
+      <stop offset="100%" stop-color="#121720"/>
+    </linearGradient>
+    <!-- Glowing blue corner LED -->
+    <radialGradient id="rv-led" cx="38%" cy="34%" r="65%">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="45%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </radialGradient>
+    <filter id="rv-led-glow" x="-140%" y="-140%" width="380%" height="380%">
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
     </filter>
+    <clipPath id="rv-win-clip">
+      <rect x="37" y="63" width="182" height="130" rx="8"/>
+    </clipPath>
   </defs>
-  <rect x="4" y="4" width="248" height="248" rx="58" fill="url(#rv-bg)" stroke="rgba(52,211,153,0.28)" stroke-width="2"/>
-  <circle cx="128" cy="128" r="114" fill="none" stroke="rgba(52,211,153,0.14)" stroke-width="2"/>
-  <circle cx="128" cy="128" r="84" fill="url(#rv-lens)"/>
-  <circle cx="128" cy="128" r="100" fill="none" stroke="url(#rv-ring)" stroke-width="16" filter="url(#rv-glow)"/>
-  <g stroke="rgba(110,231,183,0.62)" stroke-width="5" stroke-linecap="round">
-    <line x1="128.00" y1="98.00" x2="208.35" y2="144.39"/><line x1="153.98" y1="113.00" x2="153.98" y2="205.78"/><line x1="153.98" y1="143.00" x2="73.63" y2="189.39"/><line x1="128.00" y1="158.00" x2="47.65" y2="111.61"/><line x1="102.02" y1="143.00" x2="102.02" y2="50.22"/><line x1="102.02" y1="113.00" x2="182.37" y2="66.61"/>
+
+  <!-- Outer rounded-square anodized gunmetal mount (transparent outside) -->
+  <rect x="4" y="4" width="248" height="248" rx="58" fill="url(#rv-body)" stroke="url(#rv-rim)" stroke-width="2.5"/>
+  <rect x="7" y="7" width="242" height="242" rx="55" fill="none" stroke="url(#rv-inner-rim)" stroke-width="1.5"/>
+
+  <!-- Recessed chamfered slide-mount bezel -->
+  <rect x="27" y="53" width="202" height="150" rx="16" fill="url(#rv-bevel)" stroke="url(#rv-bevel-edge)" stroke-width="1.5"/>
+  <!-- Deep crease just outside window glass -->
+  <rect x="35.5" y="61.5" width="185" height="133" rx="9.5" fill="#12161D"/>
+
+  <!-- Backlit illuminated slide window -->
+  <g clip-path="url(#rv-win-clip)">
+    <rect x="37" y="63" width="182" height="130" fill="url(#rv-sky)"/>
+    <!-- Mountain silhouette faithfully matching Concept 4 -->
+    <polygon points="35,194 35,181 84.2,158.1 112.2,169.1 128.4,156.6 135.4,157.2 158.7,139.8 186.6,160.7 197.0,157.5 221,171 221,194" fill="url(#rv-mtn)"/>
+    <!-- Recessed inner frame shadow -->
+    <rect x="37" y="63" width="182" height="130" fill="url(#rv-win-shadow-v)"/>
+    <rect x="37" y="63" width="182" height="130" fill="url(#rv-win-shadow-h)"/>
   </g>
-  <polygon points="128.00,98.00 153.98,113.00 153.98,143.00 128.00,158.00 102.02,143.00 102.02,113.00" fill="url(#rv-core)" stroke="#F0FFD6" stroke-width="2" stroke-linejoin="round" filter="url(#rv-glow)"/>
-  <circle cx="118" cy="117" r="6" fill="rgba(255,255,255,0.75)"/>
+  <!-- Crisp glass window hairline border -->
+  <rect x="37" y="63" width="182" height="130" rx="8" fill="none" stroke="#93C5FD" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Corner glowing blue indicator LED -->
+  <circle cx="215" cy="44.3" r="6.8" fill="#131821" stroke="#535D6C" stroke-opacity="0.55" stroke-width="1"/>
+  <circle cx="215" cy="44.3" r="4.8" fill="#3B82F6" opacity="0.8" filter="url(#rv-led-glow)"/>
+  <circle cx="215" cy="44.3" r="3.8" fill="url(#rv-led)"/>
+  <circle cx="213.8" cy="43.1" r="1.2" fill="#FFFFFF" opacity="0.88"/>
 </svg>
