@@ -1,13 +1,15 @@
 (() => {
   const CFG = window.SITE_CONFIG || {};
-  const SESSION_KEY = "rustviewer_preview_unlocked_url_v3";
-  const VERSION = CFG.version || "v0.1.1";
+  const SESSION_KEY = "rustviewer_preview_unlocked_url_v4";
+  const VERSION = CFG.version || "v0.2.0";
 
   // -------------------------------------------------------------------------
   // 1. Bilingual Dictionary (Japanese default / English switch)
   // -------------------------------------------------------------------------
   const I18N = {
     ja: {
+      "meta.desc":
+        "6.7 MB のネイティブ Rust 製 Windows フォトビューアー。100% は物理ピクセル等倍、フォルダ内は先読みで即切替、待機中の CPU は 0%。画像ごとのメモと AI プロンプト表示に対応。Electron・WebView は不使用です。",
       "gate.title": "テスター限定プレビュー",
       "gate.desc":
         "共有されたパスワードを入力すると、ホームページの閲覧と Windows 版テストビルドのダウンロードが可能になります。",
@@ -21,13 +23,13 @@
       "nav.dl": "Download",
       "hero.title": "Windows 11 のための、<br /><em>最速・最小</em>フォトビューアー。",
       "hero.sub":
-        "6.6 MB の単体 exe。4K 画像を Windows フォトの約 1/3 のメモリで表示し、待機中の CPU は 0.0%。100% 表示は物理ピクセル等倍、フォルダ内は先読みで待たずに切り替わります。画像の上に UI を一切重ねないネイティブ設計。",
+        "6.7 MB の単体 exe。4K 画像を Windows フォトの約 1/3 のメモリで表示し、待機中の CPU は 0.0%。100% 表示は物理ピクセル等倍、フォルダ内は先読みで待たずに切り替わります。画像の上に UI を一切重ねないネイティブ設計。",
       "hero.dlBtn": "Windows版をダウンロード ({v})",
       "hero.featBtn": "機能を見る →",
       "hero.offline": "テレメトリなし · ワンクリック更新",
       "hero.formatsNote":
-        "* HEIC / HEIF・JPEG XL は Windows の画像拡張機能（Microsoft Store）が入っている場合に表示できます。",
-      "kpi.ram": "4K 画像を表示中のメモリ",
+        "* RAW（CR2 / CR3 / NEF / ARW / DNG / RAF / ORF / RW2）は埋め込みプレビューを高速表示。HEIC / HEIF・JPEG XL は Windows の画像拡張機能（Microsoft Store）が入っている場合に表示できます。",
+      "kpi.ram": "4K 画像 1 枚を表示中のメモリ",
       "kpi.idle": "表示中・待機時の CPU",
       "kpi.warm": "起動中ウィンドウで次の画像を表示",
       "kpi.exe": "DLL 不要の単体 exe",
@@ -38,27 +40,27 @@
       "bench.wpv": "Windows フォト ビューアー",
       "bench.wph": "Windows フォト",
       "bench.method":
-        "Windows 11 · Ryzen 5 5600X · RTX 3070 · 1280×800 ウィンドウ · RustViewer は 2 回計測（107 / 115 MB）",
+        "Windows 11 · Ryzen 5 5600X · RTX 3070 · 1280×800 ウィンドウ · RustViewer は 4 回計測の平均（101〜113 MB）",
       "bench.note":
-        "初回起動は OpenGL ドライバの初期化を含めて約 0.27 秒。2 回目以降は起動中のウィンドウへ Named Pipe でパスを渡すので、普通の画像なら約 25 ms で切り替わります。フォルダ内の前後 3 枚は 180 MB の上限内で先読みします。",
+        "初回起動は OpenGL ドライバの初期化を含めて約 0.26 秒。2 回目以降は起動中のウィンドウへ Named Pipe でパスを渡すので、フル HD の写真なら約 20 ms で切り替わります。フォルダ内の前後 3 枚は 2 段階 LRU（上限 128 MB）で先読みし、4K 画像のフォルダでは先読み分を含めて約 150 MB です。",
       "shot.alt": "RustViewer の画面（詳細情報サイドバー）",
       "feat.title": "無駄を削いだ、<em>設計精度</em>。",
       "cat.all": "すべて",
       "f1.t": "先読みで待たずに切替",
       "f1.d":
-        "次の 2 枚と前の 1 枚を裏でデコード。上限 180 MB の LRU で管理し、素早く送ったときの古い読み込みは世代カウンタで捨てます。並びはエクスプローラーと同じ自然順。",
-      "f2.t": "100% は物理ピクセル等倍",
+        "次の1枚は原寸（上限に収まらない大きな写真は縮小版）で即切替、前1枚と2枚先は軽量プレビュー先読みの2段階 LRU（上限 128 MB）で 4K フォルダ閲覧時のメモリを大幅削減。起動直後の矢印キーも取りこぼさず反映します。",
+      "f2.t": "100% は完全等倍＆誤差ゼロ発色",
       "f2.d":
-        "表示位置を物理ピクセルにそろえて 1 画素 = 1 画素で描画。縮小は Lanczos3、拡大はスムーズ／ニアレスト（N）を切替。EXIF の向き 1〜8 と埋め込み ICC の sRGB 変換、透過チェッカーにも対応。",
-      "f3.t": "画像の上に UI を重ねない",
+        "専用 OpenGL 描画で全 256 階調の色ずれゼロを実現。縮小は Lanczos3、拡大はスムーズ／ニアレスト（N）、カラーピッカー（I）で座標と #HEX / RGB を下ドック表示＆ワンクリックコピー。",
+      "f3.t": "UI を重ねず、2枚比較も自在",
       "f3.d":
-        "操作はすべて下のドックへ。ホイールでカーソル位置を中心にズーム、ドラッグで移動、ダブルクリックで全体 ↔ 100%。GIF / WebP / APNG のアニメは再生・一時停止・コマ送り。",
+        "操作はすべて下のドックへ。V キーでスプリット比較（境界ドラッグ）や並べて比較（同期ズーム／パン）を即切替。Shift+V で比較元を固定でき、AI 画像や画質比較に最適です。",
       "f4.t": "画像ごとのメモ",
       "f4.d":
         "Tab で開く右サイドバーに画像ごとのメモを自動保存。コピー時は 1 行目に画像のフルパスが付きます。同じフォルダの他の画像のメモも一覧でき、日本語 IME の変換中も安全に確定します。",
-      "f5.t": "AI プロンプトと撮影情報",
+      "f5.t": "AI プロンプト・EXIF・カメラ RAW",
       "f5.d":
-        "PNG の parameters / tEXt / iTXt、EXIF の UserComment に埋め込まれた生成プロンプトや、カメラ・露出・ICC プロファイルを詳細タブに表示してワンクリックでコピー。",
+        "PNG の parameters / tEXt / iTXt、EXIF の UserComment に埋め込まれた生成プロンプトや撮影情報をワンクリックコピー。CR3 / NEF / ARW / DNG / RAF 等のカメラ RAW も高速プレビュー。",
       "f6.t": "シングル起動・関連付け・自動更新",
       "f6.d":
         "既存のウィンドウで開く（切替可）、「既定のアプリ / プログラムから開く」への登録、ゴミ箱へ移動、画像・パスのコピー。更新は GitHub Releases から SHA-256 を照合してワンクリックで入れ替えます。",
@@ -84,6 +86,8 @@
       "sc.zoom": "ズームイン / アウト",
       "sc.rotate": "右 / 左に 90° 回転",
       "sc.filter": "拡大補間の切替 / 透過チェッカー",
+      "sc.picker": "カラーピッカー（#HEX / RGB 読取・クリックでコピー）",
+      "sc.compare": "2枚比較（分割 ↔ 並列 ↔ OFF）/ 比較元に固定",
       "sc.anim": "アニメ再生・一時停止 / コマ送り",
       "sc.copy": "画像をコピー",
       "sc.path": "フルパスをコピー",
@@ -93,6 +97,8 @@
       "footer.dl": "Download",
     },
     en: {
+      "meta.desc":
+        "A 6.7 MB native Rust photo viewer for Windows: pixel-exact 100%, prefetched folder browsing, 0% idle CPU, per-image memos and AI prompt metadata. No Electron, no WebView.",
       "gate.title": "Private Tester Preview",
       "gate.desc":
         "Enter the shared access password to unlock the homepage and download the Windows preview build.",
@@ -106,13 +112,13 @@
       "nav.dl": "Download",
       "hero.title": "The <em>fastest, lightest</em><br />photo viewer for Windows 11.",
       "hero.sub":
-        "A 6.6 MB single exe. Shows a 4K image with about a third of the memory Windows Photos uses, and sits at 0.0% CPU while idle. 100% is pixel-exact, and the next images in the folder are already decoded. Zero UI drawn over your image.",
+        "A 6.7 MB single exe. Shows a 4K image with about a third of the memory Windows Photos uses, and sits at 0.0% CPU while idle. 100% is pixel-exact, and the next images in the folder are already decoded. Zero UI drawn over your image.",
       "hero.dlBtn": "Download for Windows ({v})",
       "hero.featBtn": "See features →",
       "hero.offline": "Zero Telemetry · 1-Click Updates",
       "hero.formatsNote":
-        "* HEIC / HEIF and JPEG XL open when the matching Windows image extension (Microsoft Store) is installed.",
-      "kpi.ram": "Memory with a 4K image open",
+        "* Camera RAW (CR2 / CR3 / NEF / ARW / DNG / RAF / ORF / RW2) opens fast via embedded previews. HEIC / HEIF and JPEG XL open when the matching Windows image extension (Microsoft Store) is installed.",
+      "kpi.ram": "Memory with one 4K image open",
       "kpi.idle": "CPU while showing an image",
       "kpi.warm": "Next image in the running window",
       "kpi.exe": "Single exe, no DLLs",
@@ -123,27 +129,27 @@
       "bench.wpv": "Windows Photo Viewer",
       "bench.wph": "Windows Photos",
       "bench.method":
-        "Windows 11 · Ryzen 5 5600X · RTX 3070 · 1280×800 window · RustViewer measured twice (107 / 115 MB)",
+        "Windows 11 · Ryzen 5 5600X · RTX 3070 · 1280×800 window · RustViewer is the mean of 4 runs (101–113 MB)",
       "bench.note":
-        "A cold start takes about 0.27 s, most of it OpenGL driver initialization. After that, a new launch hands the path to the running window over a Named Pipe, so an ordinary image appears in about 25 ms. The previous and next 3 images are prefetched within a 180 MB budget.",
+        "A cold start takes about 0.26 s, most of it OpenGL driver initialization. After that, a new launch hands the path to the running window over a Named Pipe, so a Full HD photo appears in about 20 ms. The previous and next 3 images are prefetched with a 2-tier LRU within a 128 MB budget; in a folder of 4K images the total is about 150 MB, prefetch included.",
       "shot.alt": "RustViewer window with the details sidebar",
       "feat.title": "Every pixel, <em>intentional</em>.",
       "cat.all": "All",
       "f1.t": "Prefetch, never wait",
       "f1.d":
-        "The next 2 and previous 1 images decode in the background, held in a 180 MB LRU. Stale requests from fast flipping are dropped by a generation counter. Sorted like Explorer (natural order).",
-      "f2.t": "100% means pixel-exact",
+        "The next image decodes at full resolution (reduced if it would not fit the budget) for instant flipping while prev and next+1 prefetch as compact previews in a 2-tier 128 MB LRU—cutting 4K folder RAM sharply. Arrow keys pressed right after launch are never dropped.",
+      "f2.t": "Bit-exact 100% & color picker",
       "f2.d":
-        "The image rect is snapped to physical pixels, so one image pixel is one screen pixel. Lanczos3 for downscaling, Smooth / Nearest (N) for upscaling, EXIF orientation 1–8, embedded ICC → sRGB and a transparency checkerboard.",
-      "f3.t": "Zero UI over the image",
+        "Custom OpenGL rendering guarantees 0/256 color drift at 100% physical pixels. Lanczos3 downscaling, Smooth / Nearest (N) upscaling, and Color Picker (I) showing live (x, y), #HEX and RGB in the dock with 1-click copy.",
+      "f3.t": "Zero UI overlay & 2-image compare",
       "f3.d":
-        "Every control lives in the bottom dock. Wheel zooms around the cursor, drag pans, double-click toggles Fit ↔ 100%. GIF / WebP / APNG animations play, pause and step frame by frame.",
+        "Every control stays in the bottom dock. Press V to cycle Split-Wipe (draggable hairline) and Side-by-Side (synced zoom & pan); press Shift+V to pin a reference image—ideal for comparing edits or AI renders.",
       "f4.t": "A memo for every image",
       "f4.d":
         "Tab opens a sidebar whose memo is saved per image. Copying puts the image's full path on line 1. Notes from other images in the same folder are one tab away, and Japanese IME composition is handled safely.",
-      "f5.t": "AI prompts and camera data",
+      "f5.t": "AI prompts, EXIF & Camera RAW",
       "f5.d":
-        "Generation prompts embedded in PNG parameters / tEXt / iTXt or EXIF UserComment, camera and exposure data and the ICC profile show up in the Details tab with one-click copy.",
+        "One-click copy for AI generation prompts in PNG parameters / tEXt / iTXt or EXIF UserComment, plus camera & ICC metadata. Fast embedded JPEG preview for CR3, NEF, ARW, DNG, RAF, ORF and RW2 camera RAWs.",
       "f6.t": "Single instance, Open With, updates",
       "f6.d":
         "Open in the existing window (toggleable), register for Default Apps / Open With, move to the Recycle Bin, copy image or path. Updates come from GitHub Releases and are SHA-256 verified before a one-click swap.",
@@ -169,6 +175,8 @@
       "sc.zoom": "Zoom in / out",
       "sc.rotate": "Rotate 90° right / left",
       "sc.filter": "Upscale filter / transparency checkerboard",
+      "sc.picker": "Color picker (live #HEX / RGB in dock, click to copy)",
+      "sc.compare": "2-image compare (Split ↔ Side-by-Side ↔ Off) / pin reference",
       "sc.anim": "Play · pause / step animation frames",
       "sc.copy": "Copy image",
       "sc.path": "Copy full path",
@@ -187,6 +195,7 @@
     localStorage.setItem("rustviewer_lang", lang);
     document.documentElement.lang = lang;
     const dict = I18N[lang];
+    document.querySelector('meta[name="description"]').content = dict["meta.desc"];
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const k = el.getAttribute("data-i18n");
       if (dict[k] !== undefined) el.textContent = dict[k].replace("{v}", VERSION);
@@ -201,11 +210,11 @@
     // Screenshots exist in both UI languages.
     const shot = document.getElementById("app-shot");
     if (shot) {
-      shot.src = `assets/shot_${lang}.webp?v=3`;
+      shot.src = `assets/shot_${lang}.webp?v=5`;
       shot.alt = dict["shot.alt"];
     }
     document.querySelectorAll(".js-lang-img").forEach((img) => {
-      img.src = `${img.getAttribute("data-base")}_${lang}.webp?v=2`;
+      img.src = `${img.getAttribute("data-base")}_${lang}.webp?v=5`;
     });
   }
 

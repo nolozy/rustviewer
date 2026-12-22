@@ -7,18 +7,19 @@
   <meta name="robots" content="noindex, nofollow" />
 
   <title>RustViewer — Windows 11 のための最速・最小フォトビューアー</title>
-  <meta name="description" content="A 6.6 MB native Rust photo viewer for Windows: pixel-exact 100%, prefetched folder browsing, 0% idle CPU, per-image memos and AI prompt metadata. No Electron, no WebView." />
+  <meta name="description" content="6.7 MB のネイティブ Rust 製 Windows フォトビューアー。100% は物理ピクセル等倍、フォルダ内は先読みで即切替、待機中の CPU は 0%。画像ごとのメモと AI プロンプト表示に対応。Electron・WebView は不使用です。" />
   <meta property="og:title" content="RustViewer — Windows 11 のための最速・最小フォトビューアー" />
-  <meta property="og:description" content="Open a 4K image with about a third of the memory of Windows Photos. Pixel-exact 100%, instant folder browsing, memo & AI prompt sidebar." />
+  <meta property="og:description" content="4K 画像を Windows フォトの約 1/3 のメモリで表示。100% は物理ピクセル等倍、フォルダ内は先読みで即切替、メモと AI プロンプトのサイドバー付き。" />
+  <meta property="og:locale" content="ja_JP" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nolozy.github.io/rustviewer/" />
-  <meta property="og:image" content="https://nolozy.github.io/rustviewer/assets/og-card.png" />
+  <meta property="og:image" content="https://nolozy.github.io/rustviewer/assets/og-card.png?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="RustViewer — The fastest, lightest photo viewer for Windows 11" />
-  <meta name="twitter:description" content="6.6 MB single exe, ~110 MB RAM with a 4K image, 0.0% idle CPU. Pixel-exact 100% and a memo / AI prompt sidebar." />
-  <meta name="twitter:image" content="https://nolozy.github.io/rustviewer/assets/og-card.png" />
+  <meta name="twitter:title" content="RustViewer — Windows 11 のための最速・最小フォトビューアー" />
+  <meta name="twitter:description" content="6.7 MB の単体 exe、4K 画像 1 枚で約 105 MB、待機中の CPU は 0.0%。100% は物理ピクセル等倍、メモと AI プロンプトのサイドバー付き。" />
+  <meta name="twitter:image" content="https://nolozy.github.io/rustviewer/assets/og-card.png?v=2" />
 
   <link rel="icon" href="assets/icon.svg?v=3" type="image/svg+xml" />
   <link rel="icon" href="assets/icon.ico?v=3" sizes="any" />
@@ -30,7 +31,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body class="gated">
   <!-- =======================================================================
@@ -53,7 +54,7 @@
         <button type="button" class="btn-lang js-lang-toggle" aria-label="Toggle language">EN</button>
       </div>
 
-      <div class="gate-eyebrow">PRIVATE PREVIEW · <span class="js-version">v0.1.1</span></div>
+      <div class="gate-eyebrow">PRIVATE PREVIEW · <span class="js-version">v0.2.0</span></div>
       <h2 id="gate-title" class="gate-title" data-i18n="gate.title">テスター限定プレビュー</h2>
       <p class="gate-desc" data-i18n="gate.desc">
         共有されたパスワードを入力すると、ホームページの閲覧と Windows 版テストビルドのダウンロードが可能になります。
@@ -127,7 +128,7 @@
           </h1>
 
           <p class="hero-sub" data-i18n="hero.sub">
-            6.6 MB の単体 exe。4K 画像を Windows フォトの約 1/3 のメモリで表示し、待機中の CPU は 0.0%。100% 表示は物理ピクセル等倍、フォルダ内は先読みで待たずに切り替わります。画像の上に UI を一切重ねないネイティブ設計。
+            6.7 MB の単体 exe。4K 画像を Windows フォトの約 1/3 のメモリで表示し、待機中の CPU は 0.0%。100% 表示は物理ピクセル等倍、フォルダ内は先読みで待たずに切り替わります。画像の上に UI を一切重ねないネイティブ設計。
           </p>
 
           <div class="hero-actions">
@@ -137,7 +138,7 @@
                 <polyline points="7 10 12 15 17 10"/>
                 <line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
-              <span data-i18n="hero.dlBtn">Windows版をダウンロード (v0.1.1)</span>
+              <span data-i18n="hero.dlBtn">Windows版をダウンロード (v0.2.0)</span>
             </a>
             <a href="#features" class="btn-secondary btn-lg" data-i18n="hero.featBtn">
               機能を見る →
@@ -145,7 +146,7 @@
           </div>
 
           <div class="hero-meta">
-            <span><strong>6.6 MB</strong> RustViewer.exe</span>
+            <span><strong>6.7 MB</strong> RustViewer.exe</span>
             <span class="sep" aria-hidden="true">·</span>
             <span><strong class="js-zip-size">2.9 MB</strong> Portable ZIP</span>
             <span class="sep" aria-hidden="true">·</span>
@@ -156,19 +157,19 @@
 
           <div class="spec-grid">
             <div class="spec-cell">
-              <div class="spec-num">110<span>MB</span></div>
-              <div class="spec-lbl" data-i18n="kpi.ram">4K 画像を表示中のメモリ</div>
+              <div class="spec-num">105<span>MB</span></div>
+              <div class="spec-lbl" data-i18n="kpi.ram">4K 画像 1 枚を表示中のメモリ</div>
             </div>
             <div class="spec-cell">
               <div class="spec-num">0.0<span>%</span></div>
               <div class="spec-lbl" data-i18n="kpi.idle">表示中・待機時の CPU</div>
             </div>
             <div class="spec-cell">
-              <div class="spec-num">25<span>ms</span></div>
+              <div class="spec-num">20<span>ms</span></div>
               <div class="spec-lbl" data-i18n="kpi.warm">起動中ウィンドウで次の画像を表示</div>
             </div>
             <div class="spec-cell">
-              <div class="spec-num">6.6<span>MB</span></div>
+              <div class="spec-num">6.7<span>MB</span></div>
               <div class="spec-lbl" data-i18n="kpi.exe">DLL 不要の単体 exe</div>
             </div>
           </div>
@@ -189,7 +190,7 @@
             <div class="vf-viewport">
               <img
                 id="app-shot"
-                src="assets/shot_ja.webp?v=3"
+                src="assets/shot_ja.webp?v=5"
                 width="1282"
                 height="832"
                 alt="RustViewer の画面（詳細情報サイドバー）"
@@ -208,10 +209,11 @@
               <span class="format-chip">GIF</span><span class="format-chip">APNG</span><span class="format-chip">AVIF</span>
               <span class="format-chip">SVG</span><span class="format-chip">TIFF</span><span class="format-chip">BMP</span>
               <span class="format-chip">ICO</span><span class="format-chip">TGA</span><span class="format-chip">PSD</span>
+              <span class="format-chip">RAW</span>
               <span class="format-chip opt">HEIC*</span><span class="format-chip opt">JXL*</span>
             </div>
             <p class="format-note" data-i18n="hero.formatsNote">
-              * HEIC / HEIF・JPEG XL は Windows の画像拡張機能（Microsoft Store）が入っている場合に表示できます。
+              * RAW（CR2 / CR3 / NEF / ARW / DNG / RAF / ORF / RW2）は埋め込みプレビューを高速表示。HEIC / HEIF・JPEG XL は Windows の画像拡張機能（Microsoft Store）が入っている場合に表示できます。
             </p>
           </div>
         </div>
@@ -231,7 +233,7 @@
               同じ 3840×2160 の JPEG を各ビューアで開き、8 秒後のワーキングセットを計測しました。RustViewer は表示に要らない元解像度テクスチャを GPU から外し、縮小表示は Lanczos3 で作った等倍サイズの画像だけを使います。
             </p>
             <div class="bench-note-box" data-i18n="bench.note">
-              初回起動は OpenGL ドライバの初期化を含めて約 0.27 秒。2 回目以降は起動中のウィンドウへ Named Pipe でパスを渡すので、普通の画像なら約 25 ms で切り替わります。フォルダ内の前後 3 枚は 180 MB の上限内で先読みします。
+              初回起動は OpenGL ドライバの初期化を含めて約 0.26 秒。2 回目以降は起動中のウィンドウへ Named Pipe でパスを渡すので、フル HD の写真なら約 20 ms で切り替わります。フォルダ内の前後 3 枚は 2 段階 LRU（上限 128 MB）で先読みし、4K 画像のフォルダでは先読み分を含めて約 150 MB です。
             </div>
           </div>
 
@@ -240,7 +242,7 @@
               <div>
                 <div class="meter-kicker">MEMORY WORKING SET · LOWER IS BETTER</div>
                 <div class="meter-sub" data-i18n="bench.method">
-                  Windows 11 · Ryzen 5 5600X · RTX 3070 · 1280×800 ウィンドウ · RustViewer は 2 回計測（107 / 115 MB）
+                  Windows 11 · Ryzen 5 5600X · RTX 3070 · 1280×800 ウィンドウ · RustViewer は 4 回計測の平均（101〜113 MB）
                 </div>
               </div>
               <button type="button" id="replay-race" class="btn-chip" data-i18n="bench.replay">
@@ -251,24 +253,24 @@
             <div class="race-list">
               <div class="race-row">
                 <div class="race-meta">
-                  <span class="race-name"><span class="swatch rv"></span>RustViewer (<span class="js-version">v0.1.1</span>)</span>
-                  <span class="race-val best">110 MB · -64%</span>
+                  <span class="race-name"><span class="swatch rv"></span>RustViewer (<span class="js-version">v0.2.0</span>)</span>
+                  <span class="race-val best">105 MB · -66%</span>
                 </div>
-                <div class="race-track"><div class="race-bar rv" data-target="36.2"></div></div>
+                <div class="race-track"><div class="race-bar rv" data-target="34.3"></div></div>
               </div>
 
               <div class="race-row">
                 <div class="race-meta">
                   <span class="race-name"><span class="swatch wpv"></span><span data-i18n="bench.wpv">Windows フォト ビューアー</span></span>
-                  <span class="race-val">118 MB</span>
+                  <span class="race-val">125 MB</span>
                 </div>
-                <div class="race-track"><div class="race-bar wpv" data-target="38.8"></div></div>
+                <div class="race-track"><div class="race-bar wpv" data-target="40.7"></div></div>
               </div>
 
               <div class="race-row">
                 <div class="race-meta">
                   <span class="race-name"><span class="swatch wph"></span><span data-i18n="bench.wph">Windows フォト</span></span>
-                  <span class="race-val">304 MB</span>
+                  <span class="race-val">306 MB</span>
                 </div>
                 <div class="race-track"><div class="race-bar wph" data-target="100"></div></div>
               </div>
@@ -302,43 +304,43 @@
         <div class="feat-grid">
           <article class="feat-card" data-cat="engine">
             <div class="feat-thumb">
-              <img class="feat-art js-lang-img" data-base="assets/feat_prefetch" src="assets/feat_prefetch_ja.webp?v=2" alt="Prefetch cache" loading="lazy" />
+              <img class="feat-art js-lang-img" data-base="assets/feat_prefetch" src="assets/feat_prefetch_ja.webp?v=5" alt="Prefetch cache" loading="lazy" />
               <span class="feat-badge">2 + 1 PREFETCH</span>
             </div>
             <div class="feat-body">
-              <div class="feat-meta"><span>01 · ENGINE</span><span>LRU · 180 MB BUDGET</span></div>
+              <div class="feat-meta"><span>01 · ENGINE</span><span>2-TIER LRU · 128 MB</span></div>
               <h3 data-i18n="f1.t">先読みで待たずに切替</h3>
-              <p data-i18n="f1.d">次の 2 枚と前の 1 枚を裏でデコード。上限 180 MB の LRU で管理し、素早く送ったときの古い読み込みは世代カウンタで捨てます。並びはエクスプローラーと同じ自然順。</p>
+              <p data-i18n="f1.d">次の1枚は原寸（上限に収まらない大きな写真は縮小版）で即切替、前1枚と2枚先は軽量プレビュー先読みの2段階 LRU（上限 128 MB）で 4K フォルダ閲覧時のメモリを大幅削減。起動直後の矢印キーも取りこぼさず反映します。</p>
             </div>
           </article>
 
           <article class="feat-card" data-cat="quality">
             <div class="feat-thumb">
-              <img class="feat-art js-lang-img" data-base="assets/feat_pixel" src="assets/feat_pixel_ja.webp?v=2" alt="Pixel-exact 100%" loading="lazy" />
-              <span class="feat-badge">1 : 1 EXACT</span>
+              <img class="feat-art js-lang-img" data-base="assets/feat_pixel" src="assets/feat_pixel_ja.webp?v=5" alt="Pixel-exact 100%" loading="lazy" />
+              <span class="feat-badge">1 : 1 BIT-EXACT</span>
             </div>
             <div class="feat-body">
-              <div class="feat-meta"><span>02 · QUALITY</span><span>LANCZOS3 · ICC → sRGB</span></div>
-              <h3 data-i18n="f2.t">100% は物理ピクセル等倍</h3>
-              <p data-i18n="f2.d">表示位置を物理ピクセルにそろえて 1 画素 = 1 画素で描画。縮小は Lanczos3、拡大はスムーズ／ニアレスト（N）を切替。EXIF の向き 1〜8 と埋め込み ICC の sRGB 変換、透過チェッカーにも対応。</p>
+              <div class="feat-meta"><span>02 · QUALITY</span><span>0/256 DRIFT · PICKER (I)</span></div>
+              <h3 data-i18n="f2.t">100% は完全等倍＆誤差ゼロ発色</h3>
+              <p data-i18n="f2.d">専用 OpenGL 描画で全 256 階調の色ずれゼロを実現。縮小は Lanczos3、拡大はスムーズ／ニアレスト（N）、カラーピッカー（I）で座標と #HEX / RGB を下ドック表示＆ワンクリックコピー。</p>
             </div>
           </article>
 
           <article class="feat-card" data-cat="ui">
             <div class="feat-thumb">
-              <img class="feat-art js-lang-img" data-base="assets/feat_zero_ui" src="assets/feat_zero_ui_ja.webp?v=2" alt="Zero UI over the image" loading="lazy" />
-              <span class="feat-badge">0 px OVERLAY</span>
+              <img class="feat-art js-lang-img" data-base="assets/feat_zero_ui" src="assets/feat_zero_ui_ja.webp?v=5" alt="Zero UI over the image" loading="lazy" />
+              <span class="feat-badge">0 px · COMPARE</span>
             </div>
             <div class="feat-body">
-              <div class="feat-meta"><span>03 · UI / UX</span><span>BOTTOM DOCK ONLY</span></div>
-              <h3 data-i18n="f3.t">画像の上に UI を重ねない</h3>
-              <p data-i18n="f3.d">操作はすべて下のドックへ。ホイールでカーソル位置を中心にズーム、ドラッグで移動、ダブルクリックで全体 ↔ 100%。GIF / WebP / APNG のアニメは再生・一時停止・コマ送り。</p>
+              <div class="feat-meta"><span>03 · UI / UX</span><span>SPLIT / SIDE-BY-SIDE (V)</span></div>
+              <h3 data-i18n="f3.t">UI を重ねず、2枚比較も自在</h3>
+              <p data-i18n="f3.d">操作はすべて下のドックへ。V キーでスプリット比較（境界ドラッグ）や並べて比較（同期ズーム／パン）を即切替。Shift+V で比較元を固定でき、AI 画像や画質比較に最適です。</p>
             </div>
           </article>
 
           <article class="feat-card" data-cat="memo">
             <div class="feat-thumb">
-              <img class="feat-art js-lang-img" data-base="assets/feat_memo" src="assets/feat_memo_ja.webp?v=2" alt="Per-image memo" loading="lazy" />
+              <img class="feat-art js-lang-img" data-base="assets/feat_memo" src="assets/feat_memo_ja.webp?v=5" alt="Per-image memo" loading="lazy" />
               <span class="feat-badge">Tab SIDEBAR</span>
             </div>
             <div class="feat-body">
@@ -350,19 +352,19 @@
 
           <article class="feat-card" data-cat="memo">
             <div class="feat-thumb">
-              <img class="feat-art js-lang-img" data-base="assets/feat_meta" src="assets/feat_meta_ja.webp?v=2" alt="AI prompt and EXIF details" loading="lazy" />
-              <span class="feat-badge">AI PROMPT &amp; EXIF</span>
+              <img class="feat-art js-lang-img" data-base="assets/feat_meta" src="assets/feat_meta_ja.webp?v=5" alt="AI prompt and EXIF details" loading="lazy" />
+              <span class="feat-badge">AI PROMPT &amp; RAW</span>
             </div>
             <div class="feat-body">
-              <div class="feat-meta"><span>05 · METADATA</span><span>PNG TEXT · EXIF · ICC</span></div>
-              <h3 data-i18n="f5.t">AI プロンプトと撮影情報</h3>
-              <p data-i18n="f5.d">PNG の parameters / tEXt / iTXt、EXIF の UserComment に埋め込まれた生成プロンプトや、カメラ・露出・ICC プロファイルを詳細タブに表示してワンクリックでコピー。</p>
+              <div class="feat-meta"><span>05 · METADATA</span><span>PNG TEXT · EXIF · RAW</span></div>
+              <h3 data-i18n="f5.t">AI プロンプト・EXIF・カメラ RAW</h3>
+              <p data-i18n="f5.d">PNG の parameters / tEXt / iTXt、EXIF の UserComment に埋め込まれた生成プロンプトや撮影情報をワンクリックコピー。CR3 / NEF / ARW / DNG / RAF 等のカメラ RAW も高速プレビュー。</p>
             </div>
           </article>
 
           <article class="feat-card" data-cat="windows">
             <div class="feat-thumb">
-              <img class="feat-art js-lang-img" data-base="assets/feat_windows" src="assets/feat_windows_ja.webp?v=2" alt="Windows integration" loading="lazy" />
+              <img class="feat-art js-lang-img" data-base="assets/feat_windows" src="assets/feat_windows_ja.webp?v=5" alt="Windows integration" loading="lazy" />
               <span class="feat-badge">WIN32 NATIVE</span>
             </div>
             <div class="feat-body">
@@ -415,7 +417,7 @@
             <div class="dl-head">
               <img src="assets/icon.svg?v=3" alt="" class="dl-icon" />
               <div>
-                <div class="dl-title js-zip-name">RustViewer-v0.1.1-win-x64.zip</div>
+                <div class="dl-title js-zip-name">RustViewer-v0.2.0-win-x64.zip</div>
                 <div class="dl-sub">
                   <span data-i18n="dl.sub">Windows 10 / 11 (x64) · ポータブル ZIP</span>
                   (<span class="js-zip-size">2.9 MB</span>) · RustViewer.exe + README.txt
@@ -424,7 +426,7 @@
             </div>
 
             <div class="sha-row">
-              <code>SHA-256: <span class="js-sha">4f032cee5dbedbb3297f612a52325301ed4b654b15797fc2ee16211ee5289a96</span></code>
+              <code>SHA-256: <span class="js-sha">4c8a34d9002969e05de0363cd742de3c31b9bc80888411bd976826ad5dc015b0</span></code>
               <button type="button" id="copy-sha" class="btn-chip" data-i18n="common.copy">コピー</button>
             </div>
           </div>
@@ -456,6 +458,8 @@
           <div class="sc-item"><span class="sc-keys"><kbd>+</kbd> / <kbd>-</kbd></span><span class="sc-desc" data-i18n="sc.zoom">ズームイン / アウト</span></div>
           <div class="sc-item"><span class="sc-keys"><kbd>R</kbd> / <kbd>Shift</kbd>+<kbd>R</kbd></span><span class="sc-desc" data-i18n="sc.rotate">右 / 左に 90° 回転</span></div>
           <div class="sc-item"><span class="sc-keys"><kbd>N</kbd> / <kbd>T</kbd></span><span class="sc-desc" data-i18n="sc.filter">拡大補間の切替 / 透過チェッカー</span></div>
+          <div class="sc-item"><span class="sc-keys"><kbd>I</kbd></span><span class="sc-desc" data-i18n="sc.picker">カラーピッカー（#HEX / RGB 読取・クリックでコピー）</span></div>
+          <div class="sc-item"><span class="sc-keys"><kbd>V</kbd> / <kbd>Shift</kbd>+<kbd>V</kbd></span><span class="sc-desc" data-i18n="sc.compare">2枚比較（分割 ↔ 並列 ↔ OFF）/ 比較元に固定</span></div>
           <div class="sc-item"><span class="sc-keys"><kbd>Space</kbd> · <kbd>,</kbd> / <kbd>.</kbd></span><span class="sc-desc" data-i18n="sc.anim">アニメ再生・一時停止 / コマ送り</span></div>
           <div class="sc-item"><span class="sc-keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span><span class="sc-desc" data-i18n="sc.copy">画像をコピー</span></div>
           <div class="sc-item"><span class="sc-keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></span><span class="sc-desc" data-i18n="sc.path">フルパスをコピー</span></div>
@@ -472,7 +476,7 @@
           <span>RustViewer · Built with Rust &amp; egui</span>
         </div>
         <div class="footer-meta">
-          <span class="version-badge js-version">v0.1.1</span>
+          <span class="version-badge js-version">v0.2.0</span>
           <a href="#top" data-i18n="footer.top">Top ↑</a>
           <a href="#download" data-i18n="footer.dl">Download</a>
         </div>
@@ -480,7 +484,7 @@
     </footer>
   </div>
 
-  <script src="site-config.js?v=3"></script>
-  <script src="app.js?v=5"></script>
+  <script src="site-config.js?v=4"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
