@@ -210,12 +210,9 @@
     // Screenshots exist in both UI languages.
     const shot = document.getElementById("app-shot");
     if (shot) {
-      shot.src = `assets/shot_${lang}.webp?v=5`;
+      shot.src = `assets/shot_${lang}.webp?v=6`;
       shot.alt = dict["shot.alt"];
     }
-    document.querySelectorAll(".js-lang-img").forEach((img) => {
-      img.src = `${img.getAttribute("data-base")}_${lang}.webp?v=5`;
-    });
   }
 
   document.querySelectorAll(".js-lang-toggle").forEach((b) => {
