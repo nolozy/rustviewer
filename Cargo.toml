@@ -1,0 +1,70 @@
+[package]
+name = "rustviewer"
+version = "1.0.0"
+edition = "2021"
+description = "RustViewer: lightweight native image viewer for Windows"
+license = "MIT"
+repository = "https://github.com/nolozy/rustviewer"
+homepage = "https://rustviewer.nolozy.com/"
+
+[[bin]]
+name = "RustViewer"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["glow"] }
+egui = { version = "0.31", default-features = false }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "ico", "tga"] }
+fast_image_resize = { version = "5", default-features = false }
+resvg = { version = "0.45", default-features = false, features = ["text", "system-fonts", "memmap-fonts"] }
+kamadak-exif = "0.6"
+moxcms = "0.8"
+miniz_oxide = "0.8"
+arboard = { version = "3.4", default-features = false, features = ["image-data"] }
+rfd = "0.15"
+crossbeam-channel = "0.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+directories = "6.0"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+# Hot paths (decoders, resampler, egui/epaint) stay at opt-level 3; rarely-run code
+# (SVG text shaping, XML/CSS parsing, URL/IDNA, dialogs, windowing setup) is size-optimized.
+[profile.release.package.usvg]
+opt-level = "s"
+[profile.release.package.rustybuzz]
+opt-level = "s"
+[profile.release.package.ttf-parser]
+opt-level = "s"
+[profile.release.package.fontdb]
+opt-level = "s"
+[profile.release.package.roxmltree]
+opt-level = "s"
+[profile.release.package.svgtypes]
+opt-level = "s"
+[profile.release.package.simplecss]
+opt-level = "s"
+[profile.release.package.url]
+opt-level = "s"
+[profile.release.package.idna]
+opt-level = "s"
+[profile.release.package.kamadak-exif]
+opt-level = "s"
+[profile.release.package.serde_json]
+opt-level = "s"
+[profile.release.package.rfd]
+opt-level = "s"
+[profile.release.package.winit]
+opt-level = "s"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
