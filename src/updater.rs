@@ -31,6 +31,7 @@ macro_rules! msg {
 pub const CURRENT_VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const GITHUB_RELEASES_API: &str =
     "https://api.github.com/repos/nolozy/rustviewer/releases/latest";
+const FEEDBACK_PAGE: &str = "https://rustviewer.nolozy.com/feedback";
 pub const GITHUB_RELEASES_PAGE: &str = "https://github.com/nolozy/rustviewer/releases/latest";
 
 const MIN_EXE_BYTES: u64 = 512 * 1024; // 512 KB sanity floor
@@ -369,6 +370,11 @@ pub fn cleanup_old_update_files() {
             }
         });
     }
+}
+
+/// The feedback page, told only which version and language the app is using.
+pub fn feedback_url(en: bool) -> String {
+    format!("{FEEDBACK_PAGE}?v={CURRENT_VERSION}&lang={}", if en { "en" } else { "ja" })
 }
 
 /// Open an HTTPS URL in the user's default web browser.
@@ -898,6 +904,12 @@ impl Sha256 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn feedback_url_carries_only_version_and_language() {
+        assert_eq!(feedback_url(true), format!("https://rustviewer.nolozy.com/feedback?v={CURRENT_VERSION}&lang=en"));
+        assert!(feedback_url(false).ends_with("&lang=ja"));
+    }
 
     #[test]
     fn error_messages_follow_the_app_language() {

@@ -3,7 +3,7 @@
 A lightweight native image viewer for Windows 10 / 11 (x64), written in Rust.
 One portable `RustViewer.exe` of about 7 MB. No installer, no Electron, no WebView, no telemetry.
 
-**[Website](https://rustviewer.nolozy.com/)** · **[Download](https://github.com/nolozy/rustviewer/releases/latest)** · [日本語](#日本語)
+**[Website](https://rustviewer.nolozy.com/)** · **[Download](https://github.com/nolozy/rustviewer/releases/latest)** · **[Feedback](https://rustviewer.nolozy.com/feedback?lang=en)** · [日本語](#日本語)
 
 ![RustViewer showing a photo with the details sidebar](docs/screenshot-en.webp)
 
@@ -43,6 +43,8 @@ Windows 10 / 11（x64）用の軽い画像ビューアーです。約 7 MB の `
 電子署名を付けていないため、初回に SmartScreen の警告が出ることがあります。「詳細情報」→「実行」で起動できます。
 
 通信は、起動時に新しい版があるかを GitHub に問い合わせるとき（••• メニューでオフにできます）と、更新をダウンロードするときだけです。
+
+不具合や要望は[フィードバックのページ](https://rustviewer.nolozy.com/feedback)から送れます。
 
 ## Build
 

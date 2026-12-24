@@ -2768,12 +2768,15 @@ impl RustViewerApp {
                             egui::PopupCloseBehavior::CloseOnClickOutside,
                             |ui| {
                                 // Small windows: the menu scrolls instead of covering the dock.
-                                let room = (opts_resp.rect.top() - 28.0).max(160.0);
+                                // The feedback row stays below the scroll area so it is always in view.
+                                const FOOTER_H: f32 = 44.0;
+                                let room = (opts_resp.rect.top() - 28.0 - FOOTER_H).max(160.0);
                                 egui::ScrollArea::vertical()
                                     .max_height(room)
                                     .min_scrolled_height(room)
                                     .auto_shrink([true, true])
                                     .show(ui, |ui| self.draw_options_menu(ui));
+                                self.draw_menu_footer(ui);
                             },
                         );
 
@@ -2853,6 +2856,19 @@ impl RustViewerApp {
                     },
                 );
             });
+    }
+
+    fn draw_menu_footer(&self, ui: &mut egui::Ui) {
+        let en = self.is_en();
+        ui.spacing_mut().item_spacing.y = 3.0;
+        menu_divider(ui);
+        if menu_action_row(ui, if en { "Send feedback" } else { "フィードバックを送る" }, Some("↗"), None, true)
+            .on_hover_text(if en { "Opens the feedback page in your browser" } else { "ブラウザーでフィードバックページを開きます" })
+            .clicked()
+        {
+            updater::open_url(&updater::feedback_url(en));
+            ui.close_menu();
+        }
     }
 
     fn draw_options_menu(&mut self, ui: &mut egui::Ui) {

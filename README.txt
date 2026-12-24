@@ -1,4 +1,4 @@
-RustViewer v1.0.0  (Windows 10 / 11 x64)
+RustViewer v1.1.0  (Windows 10 / 11 x64)
 ==========================================
 
 [日本語]
@@ -19,6 +19,7 @@ RustViewer v1.0.0  (Windows 10 / 11 x64)
 - 設定とメモは %LOCALAPPDATA%\rustviewer\RustViewer\data\workspace.json に保存されます。
   ファイルが壊れていた場合は、元の内容を同じ場所の workspace.broken-*.json に残します。
 - 関連付けを外す: RustViewer.exe --unregister
+- 不具合や要望は、「•••」メニューの「フィードバックを送る」から送れます。
 - MIT ライセンスのオープンソースです。同梱の LICENSE.txt と THIRD-PARTY-NOTICES.txt をご覧ください。
 
 [English]
@@ -36,7 +37,9 @@ RustViewer v1.0.0  (Windows 10 / 11 x64)
 - Settings and notes: %LOCALAPPDATA%\rustviewer\RustViewer\data\workspace.json
   If that file is ever damaged, the original is kept next to it as workspace.broken-*.json.
 - Remove file associations: RustViewer.exe --unregister
+- Found a bug or have an idea? Use "Send feedback" in the "•••" menu.
 - Open source under the MIT License. See LICENSE.txt and THIRD-PARTY-NOTICES.txt.
 
-Site   : https://rustviewer.nolozy.com/
-Source : https://github.com/nolozy/rustviewer
+Site     : https://rustviewer.nolozy.com/
+Feedback : https://rustviewer.nolozy.com/feedback
+Source   : https://github.com/nolozy/rustviewer
